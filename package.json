@@ -7,7 +7,7 @@
     "dev:emulator": "node scripts/dev-emulator.mjs",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint src/app src/server src/components src/lib/client.ts src/lib/content.ts src/lib/i18n.ts src/lib/mail-copy.ts src/lib/welcome-mail.ts scripts test next.config.ts",
+    "lint": "eslint src/app src/server src/components src/lib/client.ts src/lib/content.ts src/lib/i18n.ts src/lib/mail-copy.ts src/lib/welcome-mail.ts scripts test next.config.mjs",
     "test:i18n": "node --experimental-strip-types --test test/i18n.mjs",
     "test:mail": "node --experimental-strip-types --test test/welcome-mail.mjs",
     "test:waitlist-mail": "node --conditions=react-server --experimental-strip-types --test test/waitlist-mail.mjs",
