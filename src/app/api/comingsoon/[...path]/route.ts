@@ -43,7 +43,7 @@ async function handle(request:Request,context:Context){try{
     const saved=user?await saveVerified(data,user.uid):await saveUnverified(data);
     scheduleDelivery(saved);
     // Same response for first submissions and duplicates; no account enumeration.
-    return response({state:'saved',message:data.kind==='inquiry'?'Recibimos tu solicitud.':'Recibimos tus datos. Gracias por tu interés en VIICASA.'});
+    return response({state:'saved',message:data.kind==='inquiry'?'Recibimos tu solicitud.':'Recibimos tus datos. Gracias por tu interés en VIIHOUSE.'});
   }
   if(key==='confirm'&&method==='POST'){requireRegistration();const body=z.object({token:z.string().max(150)}).strict().parse(await jsonBody(request));await rateLimit('confirm-global',120);scheduleDelivery(await confirmEmail(body.token));return response({ok:true});}
   if(key==='preferences'&&method==='DELETE'){

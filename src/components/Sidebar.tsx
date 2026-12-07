@@ -34,7 +34,7 @@ export function Sidebar() {
   return (
     <aside className="w-64 border-r border-border bg-card flex flex-col h-screen sticky top-0">
       <div className="h-16 flex items-center px-6 border-b border-border">
-        <h1 className="text-xl font-semibold tracking-widest uppercase">VIICASA</h1>
+        <h1 className="text-xl font-semibold tracking-widest uppercase">VIIHOUSE</h1>
       </div>
       
       <div className="flex-1 overflow-y-auto py-6 px-4 space-y-1">

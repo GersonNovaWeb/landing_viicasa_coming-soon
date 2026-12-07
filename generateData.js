@@ -72,7 +72,7 @@ const generateData = () => {
       id: `PROD-${4000 + i}`,
       name: prodNames[i],
       sku: `SKU-${prodNames[i].substring(0,3).toUpperCase()}-${100+i}`,
-      description: "Exclusive VIICASA curated product for our luxury guests.",
+      description: "Exclusive VIIHOUSE curated product for our luxury guests.",
       price: randInt(800, 8000), // MXN
       inventory: randInt(0, 100),
       category: randElem(["Home", "Bath", "Food & Beverage", "Apparel"]),

@@ -19,7 +19,7 @@ after(async()=>{if(db)await db.terminate();});
 test('internal notification uses the branded frame, English copy, all interests and exact visitor data',()=>{
   const mail=renderWaitlistNotification({name:'Jane {servicio} <script>alert(1)</script>',email:'jane@example.invalid',city:'Kelowna',locale:'es',source:'home'},['shop','viiconcierge','viilife'],'2026-11-09T18:00:00.000Z','https://viicasa.com/admin');
   assert.equal(waitlistNotificationRecipient,'accounts@viicasa.com');
-  assert.equal(mail.subject,'New waitlist registration · VIICASA');
+  assert.equal(mail.subject,'New waitlist registration · VIIHOUSE');
   for(const value of ['Jane {servicio}','jane@example.invalid','ViiShop, ViiConcierge, ViiLife','Spanish','Kelowna','2026-11-09T18:00:00.000Z','https://viicasa.com/admin'])assert.ok(mail.text.includes(value),value);
   assert.ok(mail.html.includes('&lt;script&gt;'));assert.ok(!mail.html.includes('<script>'));assert.ok(mail.html.includes('https://viicasa.com/images/logo-email.png'));assert.ok(mail.html.includes('<html lang="en">'));
   assert.throws(()=>renderWaitlistNotification({},[],'',''));
@@ -36,7 +36,7 @@ test('one grouped accounts notification is atomic, deduplicated under concurrent
   assert.deepEqual(notice.services,['shop','viiconcierge','viilife']);assert.ok(notice.mail.text.includes(data.email));
   assert.equal((await saveVerified(data,'test-uid')).notificationIds.length,0);
   let sends=0;
-  const sender=async(to,mail)=>{sends++;assert.equal(to,'accounts@viicasa.com');assert.equal(mail.subject,'New waitlist registration · VIICASA');};
+  const sender=async(to,mail)=>{sends++;assert.equal(to,'accounts@viicasa.com');assert.equal(mail.subject,'New waitlist registration · VIIHOUSE');};
   const states=await Promise.all([dispatchWelcome(id,sender),dispatchWelcome(id,sender)]);
   assert.ok(states.includes('sent'));assert.equal(sends,1);assert.equal((await row(id).get()).data().state,'sent');
   await dispatchWelcome(id,sender);assert.equal(sends,1);

@@ -196,7 +196,7 @@ test('service welcome templates and delivery lifecycle (emulated, no real emails
    assert.ok(!(await db.collection('cs_mail_outbox').doc(firstIds[0]).get()).data().mail.text.includes('CAMBIADO'));
   });
   await t.test('concurrent dispatch claims once; accepted messages are not resent',async()=>{
-   let sent=0;const sender=async(to,mail)=>{sent++;assert.ok(to.endsWith('@example.com'));assert.ok(mail.html.includes('VIICASA'));};
+   let sent=0;const sender=async(to,mail)=>{sent++;assert.ok(to.endsWith('@example.com'));assert.ok(mail.html.includes('VIIHOUSE'));};
    await Promise.all([dispatchWelcome(firstIds[0],sender),dispatchWelcome(firstIds[0],sender)]);assert.equal(sent,1);
    assert.equal((await db.collection('cs_mail_outbox').doc(firstIds[0]).get()).data().state,'sent');await dispatchWelcome(firstIds[0],sender);assert.equal(sent,1);
   });

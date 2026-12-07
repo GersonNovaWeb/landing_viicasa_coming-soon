@@ -21,8 +21,8 @@ test('translations preserve spacing, brand names and unrecognized user text', ()
 test('confirmation email copy uses the submitted language without altering the link', () => {
   const url='https://example.com/confirmar#synthetic-token';
   for(const locale of ['es','en']) assert.ok(confirmationMail(locale,url).text.includes(url));
-  assert.equal(confirmationMail('en',url).subject,'Confirm your email · VIICASA');
-  assert.equal(confirmationMail('es',url).subject,'Confirma tu correo · VIICASA');
+  assert.equal(confirmationMail('en',url).subject,'Confirm your email · VIIHOUSE');
+  assert.equal(confirmationMail('es',url).subject,'Confirma tu correo · VIIHOUSE');
 });
 // HTTP checks only: no authentication, customer records or production writes.
 const base=process.env.I18N_TEST_BASE||'http://127.0.0.1:3010';

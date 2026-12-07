@@ -12,12 +12,26 @@ for(const service of mailServices)test(`James Harper copy is editable, valid and
  assert.ok(rendered.text.includes(`You told us ${mailNames[service]} caught your eye`));
  const descriptions={shop:'ViiShop is where the lifestyle',viilife:'ViiLife brings hotel-standard',viiconcierge:'ViiConcierge is full-service'};
  for(const other of mailServices)assert.equal(rendered.text.includes(descriptions[other]),other===service);
- for(const text of ["You're officially on the list",'Are you a maker, supplier or brand?',"We'll be in touch soon with your first look.",'Warmly,\nJames Harper\nFounder, VIICasa','info@viicasa.com · 1 (866) 623-9889'])assert.ok(rendered.text.includes(text));
+ for(const text of ["You're officially on the list",'Are you a maker, supplier or brand?',"We'll be in touch soon with your first look.",'Warmly,\nJames Harper\nFounder, VIIHOUSE','info@viicasa.com · 1 (866) 623-9889'])assert.ok(rendered.text.includes(text));
  assert.ok(!/[{}]/.test(rendered.text));assert.equal(copy.footer,'');
  const edited={...template,en:{...copy,body:'Hello {first_name}, this is an edited message for {servicio}.'}};
  assert.equal(welcomeTemplateSchema.safeParse(edited).success,true);
  assert.ok(renderWelcome(edited.en,service,'en','Mary Smith').text.includes('Hello Mary, this is an edited message'));
  assert.equal(defaultWelcome(service).en.body,copy.body);
+});
+test('legacy editor templates change the brand before inserting visitor data in either language',()=>{
+  const old={subject:'ViiCasa · {nombre}',body:'Welcome to ViiCasa.com. Welcome to VIICASA.\n{nombre}\n{servicio}',signature:'James, Founder of VIICasa',footer:'info@viicasa.com · viicasa.com/shop · https://example.com/VIICASA'};
+  for(const service of mailServices){
+    const stored=welcomeTemplateSchema.parse({enabled:true,en:old,es:old});
+    for(const locale of ['en','es']){
+      assert.equal(stored[locale].signature,'James, Founder of VIIHOUSE');
+      const mail=renderWelcome(old,service,locale,'ViiCasa Smith');
+      assert.equal(mail.subject,'VIIHOUSE · ViiCasa Smith');
+      assert.ok(mail.text.includes('Welcome to VIIHOUSE. Welcome to VIIHOUSE.'));
+      assert.ok(mail.text.includes(old.footer));
+      assert.ok(mail.text.includes('ViiCasa Smith\n'+mailNames[service]));
+    }
+  }
 });
 test('first-name variable is escaped and does not recursively expand customer tokens',()=>{
  const copy={...approvedWelcomeEnglish('shop'),body:'Hi {first_name}; full name: {nombre}; {servicio}'};
@@ -34,8 +48,8 @@ for(const service of mailServices)for(const locale of ['es','en']){
   assert.ok(html.includes('src="https://viicasa.com/images/logo-email.png"'));
   assert.ok(!html.includes('postimg.cc'));
   assert.equal((html.match(/<img /g)||[]).length,1);
-  assert.ok(html.includes('alt="VIICASA" width="145"'));
-  for(const value of ['Kelowna, British Columbia, Canada','This email may contain confidential or privileged information intended exclusively for the recipient.','© 2026 VIICASA. All rights reserved.']){
+  assert.ok(html.includes('alt="VIIHOUSE" width="145"'));
+  for(const value of ['Kelowna, British Columbia, Canada','This email may contain confidential or privileged information intended exclusively for the recipient.','© 2026 VIIHOUSE. All rights reserved.']){
    assert.ok(html.includes(value));assert.ok(text.includes(value));
   }
   assert.ok(html.includes('href="mailto:contact@viicasa.com"'));

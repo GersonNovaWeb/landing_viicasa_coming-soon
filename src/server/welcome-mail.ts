@@ -64,7 +64,7 @@ export async function smtpSend(to:string,mail:Delivery,id:string){
     auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASSWORD},connectionTimeout:8000,greetingTimeout:8000,socketTimeout:12000,
     disableFileAccess:true,disableUrlAccess:true});
   try{
-    const result=await transport.sendMail({from:{name:'VIICASA',address:process.env.MAIL_FROM!},to,...mail,messageId:`<${id}@${process.env.MAIL_FROM!.split('@')[1]}>`});
+    const result=await transport.sendMail({from:{name:'VIIHOUSE',address:process.env.MAIL_FROM!},to,...mail,messageId:`<${id}@${process.env.MAIL_FROM!.split('@')[1]}>`});
     if(!result.accepted?.length)throw new Error('SMTP_REJECTED');
   }finally{transport.close();}
 }
